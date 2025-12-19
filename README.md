@@ -1,6 +1,6 @@
 # PyWeChat 扩展 API 服务
 
-基于 PyWeChat 的 HTTP 与 WebSocket 扩展，提供消息、联系人、群组、朋友圈等自动化能力。
+基于 PyWeChat 的 HTTP、WebSocket 与 MCP 扩展，提供消息、联系人、群组、朋友圈等自动化能力。
 
 ## 功能特性
 - 消息收发：文本、图片、视频、文件、名片、链接、表情、群@ 等
@@ -8,16 +8,28 @@
 - 群组管理：列表、成员、创建、邀请、移除、信息更新等
 - 朋友圈：查询、点赞、评论、发布、图片上传
 - 实时事件推送：通过 WebSocket 订阅消息事件
+- MCP 服务：通过 Model Context Protocol 提供 AI 助手直接调用的能力
+
+## 效果演示
+
+### HTTP 接口调试
+![HTTP API](docs/http-api.png)
+
+### AI Agent 调用 (N8N 集成)
+![AI Agent](docs/n8n-aiagent-call-wechat-mcp.png)
+
+### WebSocket 实时消息
+![WebSocket Demo](docs/websocket-demo.png)
 
 ## 快速开始
 
-### 一键启动（Windows）
+### 一键启动 HTTP/WebSocket/MCP 务）
 - 双击 `start.bat`
 - 自动步骤：检测 Python → 创建并激活虚拟环境 → 安装依赖 → 检查工具 DLL → 启动服务
 - 服务地址：
   - `http://localhost:8000`
   - `ws://localhost:8080`
-
+ 
 ### 手动启动
 ```bash
 # 创建并激活虚拟环境（Windows）
@@ -27,8 +39,8 @@ venv\Scripts\activate.bat
 # 安装依赖
 pip install -r requirements.txt
 
-# 启动
-python main.py
+# 启动 HTTP/WebSocket/MCP 服务
+python main.py 
 ```
 
 ## 环境与依赖
@@ -39,6 +51,7 @@ python main.py
   - `loader_*.dll`, `helper_*.dll`（至少需一对，版本需匹配）
 - 核心依赖（`requirements.txt`）：
   - `flask`, `flask-cors`, `websockets`, `pyee`, `requests`, `psutil`, `loguru`, `xmltodict`
+  - `mcp`, `fastmcp`, `uvicorn`, `starlette` (用于 MCP 服务)
 
 ## API 概览
 
@@ -91,9 +104,26 @@ python main.py
     }
     ```
 
-### WebSocket
-![WebSocket 演示](websocket-demo.png)
+### MCP API
+MCP 服务通过工具调用（Tools）暴露功能，主要工具包括：
+- 基础服务
+  - `service_status`: 获取服务状态
+  - `service_clients`: 获取客户端列表
+- 消息发送
+  - `message_send_text`: 发送文本
+  - `message_send_image`: 发送图片
+  - `message_send_file`: 发送文件
+  - `message_send_video`: 发送视频
+  - `message_send_room_at`: 发送群@消息
+  - `message_send_link`: 发送链接卡片
+  - `message_send_card`: 发送名片
+  - `message_send_emotion`: 发送表情
+  - `message_forward`: 转发消息
+- 联系人管理
+  - `contact_list`: 获取联系人列表
+  - `contact_info`: 获取联系人详情
 
+### WebSocket
 - 连接地址：`ws://localhost:8080`
 - 客户端发送
   - 订阅事件
@@ -136,6 +166,7 @@ wechat-api/
 │   │       └── tools/         # wx.exe, go_wechat3.exe, DLL 等
 ├── extension/
 │   ├── config.py
+│   ├── db/                    # 数据库操作
 │   ├── http/
 │   │   ├── server.py
 │   │   └── handlers/
@@ -144,12 +175,16 @@ wechat-api/
 │   │       ├── group.py
 │   │       ├── moments.py
 │   │       └── webhook.py
+│   ├── mcp/                   # MCP 服务
+│   │   └── server.py
 │   └── websocket/
 │       ├── server.py
 │       ├── manager.py
 │       └── bridge_simple.py
+├── docs/                      # 文档目录
 ├── main.py
 ├── start.bat
+├── start_mcp.bat
 ├── setup_pywechat.py
 ├── requirements.txt
 └── README.md
@@ -189,11 +224,10 @@ requests.post('http://localhost:8000/api/group/create', json={
 ## 日志
 - 输出到 `logs/wechat-api.log` 与控制台
 
-## 许可证
-- 基于 PyWeChat 扩展，请遵守相关许可协议
+## 交流与反馈
+欢迎加入 QQ 交流群，获取最新更新与技术支持：
 
-## 日志
-- 输出到 `logs/wechat-api.log` 与控制台
+![QQ Group](docs/qq-group.png)
 
 ## 许可证
 - 基于 PyWeChat 扩展，请遵守相关许可协议
