@@ -92,6 +92,8 @@ python main.py
     ```
 
 ### WebSocket
+![WebSocket 演示](websocket-demo.png)
+
 - 连接地址：`ws://localhost:8080`
 - 客户端发送
   - 订阅事件
@@ -183,6 +185,12 @@ requests.post('http://localhost:8000/api/group/create', json={
   - 如路径不同，请确保系统已安装微信客户端
 - 大量日志输出
   - 已对群用户列表与用户信息事件做日志抑制（仅 INFO 级别）
+
+## 日志
+- 输出到 `logs/wechat-api.log` 与控制台
+
+## 许可证
+- 基于 PyWeChat 扩展，请遵守相关许可协议
 
 ## 日志
 - 输出到 `logs/wechat-api.log` 与控制台
