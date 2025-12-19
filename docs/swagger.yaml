@@ -1,0 +1,256 @@
+openapi: 3.0.0
+info:
+  title: PyWeChat API
+  description: WeChat 自动化 API 接口文档
+  version: 1.0.0
+  contact:
+    name: PyWeChat API
+    email: support@example.com
+servers:
+  - url: http://localhost:8000
+    description: 开发环境
+
+paths:
+  /api/status:
+    get:
+      tags:
+        - 基础接口
+      summary: 获取服务状态
+      description: 获取服务运行状态
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                  type: string
+                  example: running
+                  clients:
+                  type: integer
+                  example: 1
+                  version:
+                  type: string
+                  example: 1.0.0
+
+  /api/clients:
+    get:
+      tags:
+        - 基础接口
+      summary: 获取客户端列表
+      description: 获取已连接的微信客户端列表
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                  type: boolean
+                  data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                      type: integer
+                      example: 0
+                      pid:
+                      type: integer
+                      example: 12345
+                      wxid:
+                      type: string
+                      example: your_wxid
+                      account:
+                      type: string
+                      example: your_account
+                      nickname:
+                      type: string
+                      example: 你的昵称
+
+  /api/message/send/text:
+    post:
+      tags:
+        - 消息接口
+      summary: 发送文本消息
+      description: 发送文本消息到指定联系人
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - client_id
+                - to_wxid
+                - content
+              properties:
+                client_id:
+                  type: integer
+                  example: 0
+                to_wxid:
+                  type: string
+                  example: filehelper
+                content:
+                  type: string
+                  example: Hello World
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                  type: boolean
+                  data:
+                    type: object
+
+  /api/message/send/image:
+    post:
+      tags:
+        - 消息接口
+      summary: 发送图片消息
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - client_id
+                - to_wxid
+                - file_path
+              properties:
+                client_id:
+                  type: integer
+                  example: 0
+                to_wxid:
+                  type: string
+                  example: filehelper
+                file_path:
+                  type: string
+                  example: C:/path/to/image.jpg
+
+  /api/message/send/file:
+    post:
+      tags:
+        - 消息接口
+      summary: 发送文件消息
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - client_id
+                - to_wxid
+                - file_path
+              properties:
+                client_id:
+                  type: integer
+                  example: 0
+                to_wxid:
+                  type: string
+                  example: filehelper
+                file_path:
+                  type: string
+                  example: C:/path/to/file.pdf
+
+  /api/contact/list:
+    get:
+      tags:
+        - 联系人接口
+      summary: 获取好友列表
+      parameters:
+        - name: client_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            example: 0
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                  type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        wxid:
+                          type: string
+                        nickname:
+                          type: string
+                        remark:
+                          type: string
+
+  /api/group/list:
+    get:
+      tags:
+        - 群组接口
+      summary: 获取群列表
+      parameters:
+        - name: client_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            example: 0
+        - name: detail
+          in: query
+          required: false
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: 成功
+
+  /api/moments/list:
+    get:
+      tags:
+        - 朋友圈接口
+      summary: 获取朋友圈
+      parameters:
+        - name: client_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            example: 0
+        - name: max_id
+          in: query
+          required: false
+          schema:
+            type: string
+            example: "0"
+      responses:
+        '200':
+          description: 成功
+
+components:
+  schemas:
+    Response:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+        error:
+          type: string
+      required:
+        - success

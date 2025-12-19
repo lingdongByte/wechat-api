@@ -1,0 +1,539 @@
+{
+  "name": "PyWeChat API",
+  "description": "WeChat 自动化 API 接口文档",
+  "version": "1.0.0",
+  "base_url": "http://localhost:8000",
+  "folders": [
+    {
+      "name": "基础接口",
+      "children": [
+        {
+          "name": "获取服务状态",
+          "method": "GET",
+          "url": "/api/status",
+          "description": "获取服务运行状态",
+          "headers": [],
+          "params": {},
+          "body": {}
+        },
+        {
+          "name": "获取客户端列表",
+          "method": "GET",
+          "url": "/api/clients",
+          "description": "获取已连接的微信客户端列表",
+          "headers": [],
+          "params": {},
+          "body": {}
+        }
+      ]
+    },
+    {
+      "name": "消息接口",
+      "children": [
+        {
+          "name": "发送文本消息",
+          "method": "POST",
+          "url": "/api/message/send/text",
+          "description": "发送文本消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "content": "Hello World"
+          }
+        },
+        {
+          "name": "发送图片消息",
+          "method": "POST",
+          "url": "/api/message/send/image",
+          "description": "发送图片消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "file_path": "C:/path/to/image.jpg"
+          }
+        },
+        {
+          "name": "发送文件消息",
+          "method": "POST",
+          "url": "/api/message/send/file",
+          "description": "发送文件消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "file_path": "C:/path/to/file.pdf"
+          }
+        },
+        {
+          "name": "发送视频消息",
+          "method": "POST",
+          "url": "/api/message/send/video",
+          "description": "发送视频消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "file_path": "C:/path/to/video.mp4"
+          }
+        },
+        {
+          "name": "发送群@消息",
+          "method": "POST",
+          "url": "/api/message/send/room_at",
+          "description": "发送群@消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "群ID@chatroom",
+            "content": "@所有人 大家好",
+            "at_list": ["notify@all"]
+          }
+        },
+        {
+          "name": "发送名片消息",
+          "method": "POST",
+          "url": "/api/message/send/card",
+          "description": "发送名片消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "card_wxid": "要发送的微信ID"
+          }
+        },
+        {
+          "name": "发送链接卡片",
+          "method": "POST",
+          "url": "/api/message/send/link",
+          "description": "发送链接卡片消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "title": "链接标题",
+            "desc": "链接描述",
+            "url": "https://example.com",
+            "image_url": "https://example.com/image.jpg"
+          }
+        },
+        {
+          "name": "发送表情消息",
+          "method": "POST",
+          "url": "/api/message/send/emotion",
+          "description": "发送表情消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "file_path": "C:/path/to/emotion.gif"
+          }
+        },
+        {
+          "name": "转发消息",
+          "method": "POST",
+          "url": "/api/message/forward",
+          "description": "转发消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "msg_id": "要转发的消息ID"
+          }
+        },
+        {
+          "name": "CDN模式发送文本",
+          "method": "POST",
+          "url": "/api/message/send/text_cdn",
+          "description": "CDN模式发送文本消息",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "to_wxid": "filehelper",
+            "content": "CDN文本消息"
+          }
+        }
+      ]
+    },
+    {
+      "name": "联系人接口",
+      "children": [
+        {
+          "name": "获取好友列表",
+          "method": "GET",
+          "url": "/api/contact/list",
+          "description": "获取好友列表",
+          "headers": {},
+          "params": {
+            "client_id": 0
+          },
+          "body": {}
+        },
+        {
+          "name": "获取好友信息",
+          "method": "GET",
+          "url": "/api/contact/info",
+          "description": "获取好友详细信息",
+          "headers": {},
+          "params": {
+            "client_id": 0,
+            "wxid": "微信ID"
+          },
+          "body": {}
+        },
+        {
+          "name": "搜索好友",
+          "method": "POST",
+          "url": "/api/contact/search",
+          "description": "搜索好友",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "search": "搜索关键词"
+          }
+        },
+        {
+          "name": "添加好友",
+          "method": "POST",
+          "url": "/api/contact/add",
+          "description": "添加好友",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "v1": "v1参数",
+            "v2": "v2参数",
+            "remark": "备注名"
+          }
+        },
+        {
+          "name": "删除好友",
+          "method": "POST",
+          "url": "/api/contact/delete",
+          "description": "删除好友",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "wxid": "要删除的微信ID"
+          }
+        },
+        {
+          "name": "修改好友备注",
+          "method": "POST",
+          "url": "/api/contact/remark",
+          "description": "修改好友备注",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "wxid": "微信ID",
+            "remark": "新备注"
+          }
+        },
+        {
+          "name": "同意好友请求",
+          "method": "POST",
+          "url": "/api/contact/accept",
+          "description": "同意好友请求",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "encrypt_username": "加密用户名",
+            "ticket": "验证票据",
+            "scene": 17
+          }
+        },
+        {
+          "name": "置顶聊天",
+          "method": "POST",
+          "url": "/api/contact/pin_chat",
+          "description": "置顶/取消置顶聊天",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "wxid": "微信ID",
+            "status": 1
+          }
+        },
+        {
+          "name": "设置消息免打扰",
+          "method": "POST",
+          "url": "/api/contact/set_disturb",
+          "description": "开启/关闭消息免打扰",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "wxid": "微信ID",
+            "status": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "群组接口",
+      "children": [
+        {
+          "name": "获取群列表",
+          "method": "GET",
+          "url": "/api/group/list",
+          "description": "获取群列表",
+          "headers": {},
+          "params": {
+            "client_id": 0,
+            "detail": 1
+          },
+          "body": {}
+        },
+        {
+          "name": "获取群信息",
+          "method": "GET",
+          "url": "/api/group/info",
+          "description": "获取群详细信息",
+          "headers": {},
+          "params": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom"
+          },
+          "body": {}
+        },
+        {
+          "name": "获取群成员列表",
+          "method": "GET",
+          "url": "/api/group/members",
+          "description": "获取群成员列表",
+          "headers": {},
+          "params": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom"
+          },
+          "body": {}
+        },
+        {
+          "name": "创建群聊",
+          "method": "POST",
+          "url": "/api/group/create",
+          "description": "创建群聊",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "member_list": ["微信ID1", "微信ID2"]
+          }
+        },
+        {
+          "name": "添加群成员",
+          "method": "POST",
+          "url": "/api/group/add_members",
+          "description": "添加群成员",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom",
+            "member_list": ["要添加的微信ID1", "要添加的微信ID2"]
+          }
+        },
+        {
+          "name": "移出群成员",
+          "method": "POST",
+          "url": "/api/group/remove_members",
+          "description": "移出群成员",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom",
+            "member_list": ["要移出的微信ID"]
+          }
+        },
+        {
+          "name": "修改群名称",
+          "method": "POST",
+          "url": "/api/group/update_name",
+          "description": "修改群名称",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom",
+            "name": "新群名"
+          }
+        },
+        {
+          "name": "修改群公告",
+          "method": "POST",
+          "url": "/api/group/update_notice",
+          "description": "修改群公告",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom",
+            "notice": "群公告内容"
+          }
+        },
+        {
+          "name": "退出群聊",
+          "method": "POST",
+          "url": "/api/group/quit",
+          "description": "退出群聊",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "room_wxid": "群ID@chatroom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "朋友圈接口",
+      "children": [
+        {
+          "name": "获取朋友圈",
+          "method": "GET",
+          "url": "/api/moments/list",
+          "description": "获取朋友圈动态",
+          "headers": {},
+          "params": {
+            "client_id": 0,
+            "max_id": "0"
+          },
+          "body": {}
+        },
+        {
+          "name": "获取好友朋友圈",
+          "method": "GET",
+          "url": "/api/moments/friend",
+          "description": "获取指定好友的朋友圈",
+          "headers": {},
+          "params": {
+            "client_id": 0,
+            "username": "好友微信ID",
+            "max_id": "0"
+          },
+          "body": {}
+        },
+        {
+          "name": "点赞朋友圈",
+          "method": "POST",
+          "url": "/api/moments/like",
+          "description": "点赞朋友圈动态",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "object_id": "朋友圈对象ID"
+          }
+        },
+        {
+          "name": "评论朋友圈",
+          "method": "POST",
+          "url": "/api/moments/comment",
+          "description": "评论朋友圈动态",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "object_id": "朋友圈对象ID",
+            "content": "评论内容"
+          }
+        },
+        {
+          "name": "发布朋友圈",
+          "method": "POST",
+          "url": "/api/moments/post",
+          "description": "发布朋友圈动态",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "object_desc": "朋友圈内容描述"
+          }
+        },
+        {
+          "name": "上传图片",
+          "method": "POST",
+          "url": "/api/moments/upload_image",
+          "description": "上传图片到朋友圈",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "params": {},
+          "body": {
+            "client_id": 0,
+            "image_path": "图片路径"
+          }
+        }
+      ]
+    }
+  ]
+}

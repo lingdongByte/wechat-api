@@ -1,0 +1,815 @@
+{
+  "info": {
+    "name": "PyWeChat API",
+    "description": "WeChat 自动化 API 接口文档",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "基础接口",
+      "item": [
+        {
+          "name": "获取服务状态",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取客户端列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "消息接口",
+      "item": [
+        {
+          "name": "发送文本消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"content\": \"Hello World\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/text",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "text"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送图片消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"file_path\": \"C:/path/to/image.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/image",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "image"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送文件消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"file_path\": \"C:/path/to/file.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/file",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "file"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送视频消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"file_path\": \"C:/path/to/video.mp4\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/video",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "video"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送群@消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"群ID@chatroom\",\n  \"content\": \"@所有人 大家好\",\n  \"at_list\": [\"notify@all\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/room_at",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "room_at"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送名片消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"card_wxid\": \"要发送的微信ID\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/card",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "card"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送链接卡片",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"title\": \"链接标题\",\n  \"desc\": \"链接描述\",\n  \"url\": \"https://example.com\",\n  \"image_url\": \"https://example.com/image.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/link",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "link"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发送表情消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"file_path\": \"C:/path/to/emotion.gif\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/emotion",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "emotion"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "转发消息",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"msg_id\": \"要转发的消息ID\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/forward",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "forward"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CDN模式发送文本",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"to_wxid\": \"filehelper\",\n  \"content\": \"CDN文本消息\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/message/send/text_cdn",
+              "host": ["{{base_url}}"],
+              "path": ["api", "message", "send", "text_cdn"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "联系人接口",
+      "item": [
+        {
+          "name": "获取好友列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/contact/list?client_id=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "list"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取好友信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/contact/info?client_id=0&wxid=微信ID",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "info"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                },
+                {
+                  "key": "wxid",
+                  "value": "微信ID",
+                  "description": "要查询的微信ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "搜索好友",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"search\": \"搜索关键词\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/search",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "search"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "添加好友",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"v1\": \"v1参数\",\n  \"v2\": \"v2参数\",\n  \"remark\": \"备注名\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/add",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "add"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "删除好友",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"wxid\": \"要删除的微信ID\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/delete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "delete"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改好友备注",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"wxid\": \"微信ID\",\n  \"remark\": \"新备注\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/remark",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "remark"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "同意好友请求",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"encrypt_username\": \"加密用户名\",\n  \"ticket\": \"验证票据\",\n  \"scene\": 17\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/accept",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "accept"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "置顶聊天",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"wxid\": \"微信ID\",\n  \"status\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/pin_chat",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "pin_chat"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "设置消息免打扰",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"wxid\": \"微信ID\",\n  \"status\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/contact/set_disturb",
+              "host": ["{{base_url}}"],
+              "path": ["api", "contact", "set_disturb"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "群组接口",
+      "item": [
+        {
+          "name": "获取群列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/group/list?client_id=0&detail=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "list"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                },
+                {
+                  "key": "detail",
+                  "value": "1",
+                  "description": "是否获取详细信息"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取群信息",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/group/info?client_id=0&room_wxid=群ID@chatroom",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "info"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                },
+                {
+                  "key": "room_wxid",
+                  "value": "群ID@chatroom",
+                  "description": "群ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取群成员列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/group/members?client_id=0&room_wxid=群ID@chatroom",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "members"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                },
+                {
+                  "key": "room_wxid",
+                  "value": "群ID@chatroom",
+                  "description": "群ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "创建群聊",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"member_list\": [\"微信ID1\", \"微信ID2\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/group/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "create"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "添加群成员",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"room_wxid\": \"群ID@chatroom\",\n  \"member_list\": [\"要添加的微信ID1\", \"要添加的微信ID2\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/group/add_members",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "add_members"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "移出群成员",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"room_wxid\": \"群ID@chatroom\",\n  \"member_list\": [\"要移出的微信ID\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/group/remove_members",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "remove_members"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改群名称",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"room_wxid\": \"群ID@chatroom\",\n  \"name\": \"新群名\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/group/update_name",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "update_name"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改群公告",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"room_wxid\": \"群ID@chatroom\",\n  \"notice\": \"群公告内容\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/group/update_notice",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "update_notice"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "退出群聊",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"room_wxid\": \"群ID@chatroom\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/group/quit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "group", "quit"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "朋友圈接口",
+      "item": [
+        {
+          "name": "获取朋友圈",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/moments/list?client_id=0&max_id=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "moments", "list"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                },
+                {
+                  "key": "max_id",
+                  "value": "0",
+                  "description": "分页ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取好友朋友圈",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/moments/friend?client_id=0&username=好友微信ID&max_id=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "moments", "friend"],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "0",
+                  "description": "客户端ID"
+                },
+                {
+                  "key": "username",
+                  "value": "好友微信ID",
+                  "description": "好友微信ID"
+                },
+                {
+                  "key": "max_id",
+                  "value": "0",
+                  "description": "分页ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "点赞朋友圈",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"object_id\": \"朋友圈对象ID\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/moments/like",
+              "host": ["{{base_url}}"],
+              "path": ["api", "moments", "like"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "评论朋友圈",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"object_id\": \"朋友圈对象ID\",\n  \"content\": \"评论内容\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/moments/comment",
+              "host": ["{{base_url}}"],
+              "path": ["api", "moments", "comment"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发布朋友圈",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 0,\n  \"object_desc\": \"朋友圈内容描述\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/moments/post",
+              "host": ["{{base_url}}"],
+              "path": ["api", "moments", "post"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "description": "API基础地址"
+    }
+  ]
+}
